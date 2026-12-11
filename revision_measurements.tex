@@ -1,0 +1,42 @@
+\newcommand{\digitRows}{
+4627359081 & 89.83 & 83.63 & 89.68 & 82.74 & 42.76 & 19.05 & 89.68 & 82.74 \\
+8470125963 & 83.63 & 80.95 & 84.72 & 81.25 & 10.57 & 11.31 & 84.72 & 81.25 \\
+2076953481 & 91.17 & 82.44 & 90.67 & 82.14 & 17.76 & 6.55 & 90.77 & 82.14 \\
+9602147538 & 88.10 & 86.01 & 88.00 & 85.71 & 9.33 & 16.67 & 88.00 & 85.71 \\
+1072986435 & 81.00 & 82.74 & 81.00 & 84.52 & 18.06 & 13.99 & 81.25 & 84.52 \\
+Pooled & 86.75 & 83.15 & 86.82 & 83.27 & 19.69 & 13.51 & 86.88 & 83.27 \\
+}
+\newcommand{\polarOld}{86.75}
+\newcommand{\svdOld}{19.69}
+\newcommand{\readShift}{0.034}
+\newcommand{\validateTime}{48.1}
+\newcommand{\modelName}{Qwen2.5-7B-Instruct}
+\newcommand{\auditAllEdges}{336}
+\newcommand{\auditAllErrors}{314}
+\newcommand{\auditAllGraphs}{28}
+\newcommand{\auditHighEdges}{69}
+\newcommand{\auditHighErrors}{62}
+\newcommand{\auditHighGraphs}{20}
+\newcommand{\baseAccuracy}{6.55}
+\newcommand{\deltaLow}{-0.428}
+\newcommand{\deltaHigh}{-0.164}
+\newcommand{\liveRows}{
+Token entropy & 0.630 & 0.820 \\
+$1-p$ & 0.639 & 0.788 \\
+Hodge residual & 0.335 & 0.373 \\
+Reversal & 0.425 & 0.476 \\
+Loop & 0.482 & 0.520 \\
+Square class & 0.500 & 0.500 \\
+Borromean cubic & 0.462 & 0.571 \\
+Combined geometry & 0.408 & 0.545 \\
+}
+\newcommand{\routeRows}{
+Single pass & 336 & 6.55 & 0.00 \\
+Combined & 420 & 6.55 & 0.00 \\
+Curl only & 420 & 6.25 & -0.30 \\
+Confidence & 420 & 6.55 & 0.00 \\
+Entropy & 420 & 6.55 & 0.00 \\
+Random & 420 & 5.95 & -0.60 \\
+}
+\newcommand{\rawRetrieval}{70.1}
+\newcommand{\syncRetrieval}{75.1}

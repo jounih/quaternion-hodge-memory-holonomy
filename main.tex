@@ -1,0 +1,260 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks,allcolors=teal!65!black]{hyperref}
+\input{measurements}
+\input{revision_measurements}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\fig}[2]{\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{#1}\caption{#2}\end{figure}}
+\newtheorem{theorem}{Theorem}
+\title{\bfseries What Quaternion Memory Preserves and What Graph Consistency Can Detect}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{abstract}
+Which changes to a memory preserve a previous answer, and which errors can an auditor detect from agreement alone? In a quaternion memory, left-acting checks commute with ordered right-acting commands. Cleanup preserves the encoded register exactly, yet appending a compatible key can change an old read. Across five orders of handwritten digit classes, frozen polar insertion retrieves \polarOld\% of old-class queries against \svdOld\% for unregistered spectral refitting. Registering the refit recovers the difference. The converse problem arises when several predictions support the same wrong answer. On a constrained difference task, \modelName{} answers only \baseAccuracy\% correctly. Token uncertainty ranks its errors better than every tested consistency score. We give a sharp linear-query lower bound for distinguishing coherent errors and an exact example in which a closed change of checks rotates a register while preserving its norm.
+\end{abstract}
+
+\section{Introduction}
+Consider a system that remembers a coordinate frame while answering queries about relative motion. It can check whether two routes to the same frame agree. It can also change the stored frame deliberately, for example by composing rotations in an instruction. A good memory should remove a local inconsistency without undoing the instruction. A good auditor should flag a disagreement without treating every unfamiliar rotation as an error. Both tasks require a specification of which changes carry information.
+
+Human hippocampal recordings offer an example of a frame change that carries information. Chavez et al.~\cite{chavezgeometry} found that spoken and heard words occupied isomorphic semantic geometries whose orientation varied with the speaker. This rotation linked meaning to speaker identity while preserving the capacity to generalize across speakers. In our memory model, a shared orthogonal rotation likewise changes the frame within a fixed memory space. Commutation with the cleanup operator is what allows that frame change to survive correction.
+
+Interference matters even with the model weights frozen. An update to the memory state can overwrite a previous value, and applying a consistency correction can itself be the destructive update. We ask a narrower question than lifelong retention of learned tasks. Given an encoding and a readout, which adaptive operations provably leave an encoded value alone? For auditing, we ask which violations are observable using additional predictions from the same frozen network. The relation schema is supplied in advance. At audit time the predictor is frozen. Labels enter the evaluation of its error rankings.
+
+\paragraph{Contribution.}
+We give a sparse update with an explicit division of authority between cleanup, computation, and writing. Its invariants yield a quantitative tradeoff between logical capacity and undetectable edge corruption. We then examine the same distinction from the auditor's side, where the admissible subspace represents possible explanations of predicted edges. Independent reverse predictions, closed paths, and higher-order relations expose different errors. Finite controls show precisely how passing those checks can coexist with an incorrect payload. Ramsey's distinction between consistency and truth~\cite{ramsey} motivates the loop test in Probe $804$. A set of commitments can contradict itself around a loop, yet avoiding such contradictions does not establish the underlying facts. For frames, this distinction has an exact form. The frames constitute a torsor, with no distinguished origin. A chart change conjugates the return map and preserves its distance to identity. A reader tied to a fixed gallery, however, needs a registered frame.
+
+\section{Two actions on one edge state}
+Let an oriented finite cell complex have quaternion-valued vertex, edge, and face cochains. In orthonormal real coordinates, let $d_0$ and $d_1$ be the successive coboundaries and assume $d_1d_0=0$. The entries of their quaternion matrices act on the left. An incidence can thus compare values in different local frames before taking a signed sum. A quaternion $x$ has a scalar coordinate and an imaginary vector. For imaginary vectors $u,v$, their product is $-u\cdot v+u\times v$. Exchanging operands can change the result. Conjugation reverses the imaginary part, giving the norm $|x|^2=\bar x x$.
+
+Write $L_q x=qx$ and $R_p x=xp$. Unit quaternions form $\SU(2)$. The group action $(q,p):x\mapsto qxp^{-1}$ gives the commuting left and right factors of $\SU(2)_L\times\SU(2)_R$, with a common diagonal sign in its kernel. We use direct right multiplication for commands, so that applying $p$ followed by $s$ gives the word $ps$. A single instruction broadcasts over all edges. General coefficients in a check row can include signed sums of transports. They need not be units.
+
+\begin{theorem}[Local compatibility]\label{thm:rows}
+For a row $B_a x=\sum_e q_{ae}x_e$ and a shared quaternion $p$, $B_a(xp)=(B_a x)p$. A real scalar weight on each check and the real adjoint of $B$ preserve this intertwining. Hence $B^*WB$ commutes with every shared right unit gate.
+\end{theorem}
+\begin{proof}
+Distribute over the row and apply $(q_{ae}x_e)p=q_{ae}(x_ep)$ term by term. In the real inner product the adjoint of left multiplication by $q$ is left multiplication by $\bar q$. The adjoint therefore has the same row structure, and real check weights commute with the gate.
+\end{proof}
+
+\fig{fig1_bimodule_architecture_and_hurwitz}{A check can run on either side of a broadcast command. The matched genus-two test measures the component carried outside the protected subspace by a right-$j$ gate. Quaternion leakage is at numerical precision. The octonionic result is a worst-case amplitude over the fixture's valid inputs. \label{fig:gate}}
+
+The noncommutativity that gives instructions their order is compatible with associativity across the two actions. Replacing a shared right gate with edge-dependent gates breaks the argument. Terms that meet in the same row may then have different right factors. Conversely, a real or complex coefficient system also permits compatible gates, but scalar unit commands in those systems commute with one another. Larger associative matrix algebras also admit bimodules. Quaternions provide a compact normed division-algebra instance~\cite{octonions}.
+
+\section{Adaptive cleanup with a fixed memory}
+Define the check operator, its protected subspace, and its weighted normal operator by
+\[
+ B=\begin{bmatrix}d_0^*\\d_1\end{bmatrix},\qquad K=\ker B,\qquad
+ L_w=B^*W B,\quad W=\operatorname{diag}_a(w_a I_4).
+\]
+An edge field splits orthogonally into a vertex gradient, a harmonic component in $K$, and a face-boundary component in $\im d_1^*$. The gradient and face components are orthogonal because the coboundaries compose to zero. Their common orthogonal complement is exactly $K$. The memory encoding designates this harmonic component as the payload. Write $P$ for the orthogonal projector onto $K$.
+
+\begin{theorem}[Fixed-check retention]\label{thm:kernel}
+For positive weights, $\ker L_w=K$. For any finite choice of state-dependent nonnegative check weights, the step $C(x)=x-\eta L_{w(x)}x$ satisfies $PC(x)=Px$. If $w(xp)=w(x)$ and the step size is also invariant under a shared unit gate, then $C(xp)=C(x)p$.
+\end{theorem}
+\begin{proof}
+The quadratic form $\langle x,L_wx\rangle=\sum_a w_a|(Bx)_a|^2$ vanishes exactly when every active row vanishes. Strict positivity activates every row. For any $y\in K$, $\langle y,B^*z\rangle=\langle By,z\rangle=0$. Thus each step changes only the component orthogonal to $K$, regardless of how the weights were chosen. The gate identity follows by applying Theorem~\ref{thm:rows} with the same weights and step at both inputs.
+\end{proof}
+State dependence creates two distinct obligations. A component-dependent weight can preserve the protected coordinate at every step while causing the nonlinear update to depend on when a command was applied. The implemented rule uses the residual magnitude, $w_a=1+(1+|(Bx)_a|)^{-1}$. Quaternion norm multiplicativity makes this choice gate invariant. Turning off a check still preserves old payloads, but can introduce additional undamped directions.
+
+\paragraph{A stable explicit step.}
+In real coordinates let $U=\|\,|B|^\top W|B|\mathbf1\,\|_\infty$. The absolute row sums of $L_w$ are bounded by $U$, so its eigenvalues lie between zero and $U$. Choosing $\eta=1/U$ for $U>0$ places the eigenvalues of the frozen step in $[0,1]$. The zero operator leaves every input fixed. For changing weights this proves pointwise norm control. Pairwise nonexpansiveness of a nonlinear map would require a further argument. The sparse implementation applies $B$, weights the residuals, and applies $B^*$. Its per-step work scales with the number of stored nonzeros. The spectral gap and choice of step determine how many steps a particular tolerance requires.
+
+\paragraph{Read, compute, and write.}
+The reference sidecar keeps canonical edge coordinates and a pending unit word. A cleanup acts on the coordinates. A command appends to the pending word. A read materializes the word, restores the slot frames, and invokes the original bundle reader. The word can cross any compatible cleanup step, yet the order of commands within the word remains observable. A rejected write leaves both components intact. An accepted replacement checks admissibility, installs the new encoded state, and resets the word. Retraction supplies a zero payload. These operations expose the point at which an application must authorize a change of meaning.
+
+\subsection{Online insertion with frozen payloads}
+Suppose a new node receives weights $w_j$ and left transports $t_j$ from stored unit frames $x_j$. Form $h=\sum_j w_j t_jx_j$. For $h\ne0$, the polar choice $z=h/|h|$ uniquely maximizes $\langle z,h\rangle$ on the unit sphere by Cauchy--Schwarz. If $h=0$, every direction ties. Applying a shared unit command $p$ sends the field to $hp$ and the maximizer to $zp$. The Lean certificate \texttt{rightGate} checks the underlying edge identity
+\[
+   \langle xp,t(yp)\rangle=\langle x,ty\rangle,\qquad |p|=1 .
+\]
+To grow the memory, the caller constructs a larger bundle and check matrix. A checked sidecar write appends $z$ in canonical coordinates and the caller reapplies the pending command. It requires the concatenated state to satisfy the extended checks. A conflicting new row can rule out this write entirely.
+
+We tested synchronization on the weighted \emph{Les Mis\'erables} character graph in breadth-first arrival order. Frames were planted and noisy reciprocal transports generated from them. An orthogonal alignment fitted to the anchor targets was frozen before scoring against the fixed gallery of all planted frames, including future arrivals. Polar insertion placed \mPolarTen{} of \mArrivals{} arrivals in the top ten. All-row relaxation equaled that count. Their first-choice counts were \mPolarOne{} and \mRelaxOne{}, respectively. These ranks measure recovery of planted frames. The sidecar used supplied slot addresses. Its growing layout retained one anchor-pair check with zero columns for the new slots, so the graph transports informed placement without becoming mandatory checks.
+
+In a separate connected chain, a compatible final check linked the appended slot to its predecessor. Maximum absolute drift across all old materialized payloads was \mPayloadDrift{}. A duplicate key nevertheless changed an old soft read by redistributing its weights. Historical CPU medians on an Apple M$1$ Max were \mCheckedUs{}~$\mu$s for the prepared chain write including gate restoration and \mGrowMs{}~ms across growing graph prefixes for placement, bundle construction and validation. These measure different workloads. With several quaternion channels a Gram-norm denominator couples their directions. A measured perturbation improved that joint score over separate polar choices.
+
+\paragraph{Insertion on handwritten digits.}
+Probe $985$ uses the ten classes of \texttt{load\_digits}. Each of the $45$ class pairs supplies a relative quaternion fitted to eight exemplar pairs unique to that edge. PCA fitting, class galleries, keys, edge fits and query images use disjoint pools. Labels define the classes. Three initial slots share the same key-based registration. Each append exposes the same prefix of measured transforms to all four methods. The storage check tests agreement with a parity copy. At readout, the soft query is classified by cosine against active gallery prototypes.
+
+\begin{table}[htbp]\centering\small
+\caption{Digit retrieval after each append, pooled over presentations of previously present (old) and arriving (new) classes. Each digit string gives the full arrival order. Entries are percent correct. The same graph and held-out images recur across orders.}\label{tab:digits}
+\begin{tabular}{l*{8}{r}}\toprule
+& \multicolumn{2}{c}{Frozen polar} & \multicolumn{2}{c}{Global relaxation} & \multicolumn{2}{c}{Unregistered SVD} & \multicolumn{2}{c}{Aligned sleep}\\
+Order & Old & New & Old & New & Old & New & Old & New \\ \midrule
+\digitRows\bottomrule\end{tabular}
+\end{table}
+
+Each append tests $48$ held-out images per active class. Frozen polar placement kept every old stored coordinate fixed, while the median across appends of the mean change in old reads was \readShift{} in Euclidean norm. Its median checked write took \validateTime{}~$\mu$s on one CPU thread, excluding placement and reads. Global relaxation performed similarly. The cleanest comparison uses the same spectral fit in both arms. Procrustes-aligned sleep registers the fit to the previous slots by a shared right unit quaternion. This restored fixed-gallery retrieval in every order (Table~\ref{tab:digits}).
+
+A separate test (Probe $987$) removes class labels even from fitting. Six perturbed eight-dimensional digit encoders share image identities. Each encoder pair fits an $O(d)$ map on its own $16$ matched images. Synchronizing the maps across views raised held-out image retrieval at rank one from \rawRetrieval\% to \syncRetrieval\%, improving all $24$ splits. Here the target is image identity among $128$ held-out candidates. Identity correspondences still supply supervision for alignment.
+
+\section{How much local corruption survives?}
+Suppose an encoder uses $E$ quaternion edge slots for $r$ quaternion registers. A decoder knowing the correct harmonic basis can read $Px$ directly. Cleaning before that read cannot improve an undetectable error. For a consumer of the full edge field, however, the same cleaning step can remove substantial error. A local kick provides a test that separates these outcomes without choosing a privileged error direction.
+
+\begin{theorem}[Worst-edge retention floor]\label{thm:floor}
+Let $E>0$, let $r=\dim_{\HH}K$, and let $E_e$ inject a quaternion into edge $e$. There are real leverages $\ell_e$ with
+\[
+  \|PE_ev\|^2=\ell_e |v|^2,\qquad \sum_e\ell_e=r,\qquad
+  \max_e\ell_e\ \geq\ r/E .
+\]
+In particular, even ideal harmonic cleanup can remove at most $1-r/E$ of the squared error on the worst edge.
+\end{theorem}
+\begin{proof}
+Each unit right action preserves $K$ and its orthogonal complement. Thus $P$ commutes with it. Its diagonal block $P_{ee}$ also commutes with every right multiplication. Such a map is left multiplication by its value at one, as can be seen by evaluating it on $1\cdot v$. Self-adjointness forces that value to equal its conjugate. Hence $P_{ee}=\ell_e I_4$. Since $P^*P=P$, the squared retained norm equals $v^\top P_{ee}v$. The trace is both $4\sum_e\ell_e$ and the real rank $4r$. The maximum is at least the mean.
+\end{proof}
+An isotropic unit perturbation gives mean retained squared norm $r/E$ by the same trace identity. Uniform spatial symmetry is unnecessary for this mean. Attaining it on the worst edge requires uniform leverage. A large positive spectral gap can accelerate the decay of detectable noise without changing the trace budget.
+
+\paragraph{An explicit code.}
+Take a genus-two cellulation with left holonomies $(i,j,j,i)$. The product of commutators $[i,j][j,i]$ is the identity, so the relation closes although $i$ and $j$ do not commute. The incidence matrices have quaternion entries
+\[
+ d_0=(i-1,j-1,j-1,i-1)^\top,\qquad
+ d_1=(1+j,1+i,-1-i,-1-j).
+\]
+For $L=B^*B$ the exact fixture satisfies $L^2=8L$. Consequently $P=I-L/8$, with each diagonal block $I_4/2$. A unit kick loses half its squared norm under ideal cleanup. Its surviving component has exactly zero check residual. Reapplying the same checks, however accurately, supplies no evidence about whether that component was intended.
+
+\fig{fig2_leverage_and_holonomy_drift}{Left, a twisted surface and two periodic grids have the same logical capacity. Diamonds average \mDraws{} isotropic directions per fixture. Extra physical coordinates reduce the irreducible error. Right, the error after a geometry loop depends on the rule used to identify registers. Polar transport retains unit norm while changing the decoded value. \label{fig:mesh}}
+
+\paragraph{Matched decoder control.}
+The periodic grids carry horizontal and vertical harmonic modes. Increasing the number of edges spreads these modes over more physical coordinates. Each of the meshes in Figure~\ref{fig:mesh} attains the leverage floor to numerical precision. For both fixed and adaptive weights, a direct harmonic decode of the initial field produces the same logical error as decoding the cleaned field. Pure gradient and face-boundary injections disappear under sufficient cleanup, whereas an injected harmonic error returns as a valid register. The experiment holds logical capacity fixed and varies physical storage. It establishes neither a retrieval advantage at equal storage nor a throughput advantage.
+
+\section{When the checks themselves move}
+Changing a positive penalty can leave the memory space fixed. Changing an incidence can move the space even at constant rank. Suppose the admissible register consists of the first quaternion coordinate of a pair. If a new check requires that coordinate to vanish, complete cleanup destroys the register. Swapping the coordinates during the edit preserves it. Each of the two checks separately commutes with every broadcast command. Their symmetry alone does not specify a map between them.
+
+An informative example has an explicit chart. Let $q\in\HH$ index a family of checks and let $a$ denote the payload. The unit column $V(q)$ embeds $a$ in the moving kernel,
+\[
+ B(q)=(-q,1),\qquad V(q)=\frac{(1,q)^\top}{\sqrt{1+|q|^2}},
+ \qquad x=V(q)a.
+\]
+A chart-aware update carries $V(q_o)a$ to $V(q_n)a$ and preserves the decoded value by construction. Another natural update selects the closest alignment of consecutive subspaces. For $c=V(q_n)^*V(q_o)\ne0$, its polar partial isometry is
+\[
+ T_{no}=V(q_n)\frac{c}{|c|}V(q_o)^* .
+\]
+Both updates land in the new kernel and preserve norm on the old one. They can disagree on the meaning of a return to the starting geometry.
+
+On the path $0,i,i+j,j,0$, the nonreal factors in the product each equal $(2+k)/\sqrt5$. Polar transport therefore returns the left logical action $u=(3+4k)/5$. Replacing $j$ by $k$ gives $v=(3-4j)/5$. Direct multiplication gives $uv-vu=32i/25$. The order of constraint loops now implements a logical instruction, even though each intermediate state passes its local checks. This is the mechanism of holonomic computation~\cite{holonomic} in a small real-coordinate memory. A return error has meaning only once the intended chart identification has been declared.
+
+Figure~\ref{fig:mesh} compares polar transfer, cleanup without transfer, an explicit chart intertwiner, and the direct frame reader supplied with the same charts. The polar register returns with decoded error \mDrift{} from a unit starting payload. The chart-aware arms recover the intended value. Simply cleaning after each edit attenuates the state. A norm test distinguishes attenuation from isometry, yet misses the rotation. Remembering what a register means across an edit consequently requires a logical-return test in addition to an endpoint residual.
+\section{Auditing independent predictions without an answer key}
+The memory construction specifies what a check leaves invisible. To use it as an auditor, one must first decide what a consistent explanation is. For scalar relations such as ``how much larger is $v$ than $u$?'', a globally consistent edge assignment has the form $s_v-s_u$. The admissible space is now the gradient space. A harmonic circulation can be useful memory under the previous encoding and an inconsistency under this one. Confusing these conventions would erase the register when trying to repair it.
+
+\paragraph{Scalar score.}
+For every reference edge, query both directions independently. If $D$ is the oriented vertex-to-edge incidence, let $A=\bigl[\begin{smallmatrix}D\\-D\end{smallmatrix}\bigr]$ and stack the forward and reverse predictions into $y$. With $Q=AA^\dagger$, the auditor assigns edge query $j$ the score $|y_j-(Qy)_j|$. The score is the magnitude of one entry of the minimum-norm global correction. Antisymmetrizing first gives the same projected potential, but discarding the symmetric residual would throw away direct evidence that the predictions disagree about reversal. The reverse query must be a genuine observation. Negating the first prediction would make this check tautological.
+
+\begin{theorem}[Projection risk against a consistent target]\label{thm:projection}
+For any orthogonal projector $Q$ and consistent target $Qt=t$,
+\[
+  \|y-t\|^2=\|Qy-t\|^2+\|y-Qy\|^2 .
+\]
+\end{theorem}
+\begin{proof}
+Expand $y-t=(Qy-t)+(I-Q)y$. The first term lies in the image of $Q$ and the second in its orthogonal complement.
+\end{proof}
+This is a global squared-error statement. Changing the edges jointly can move a correct edge across a decision boundary. Nor can the residual distinguish two distinct consistent potentials. For any change $\delta s$ in a vertex assignment, the perturbation $A\delta s$ leaves the residual exactly unchanged. Cyclic redundancy improves observability only in directions transverse to the declared model.
+
+\paragraph{Frame score.}
+Let $G_{uv}$ be an independently predicted orientation taking frame $u$ to frame $v$. Estimate root-relative frames $Z_v$ from fresh queries to the same predictor. The squared Frobenius discrepancy $\|Z_v-G_{uv}Z_u\|_F^2$ measures disagreement between a direct root prediction and a composed route. All nonroot vertices require additional predictions even when the original graph already contains an edge from the root. The extra query uses fresh path tokens. This access difference matters when comparing edge energy against entropy. For each directed edge, the loop baseline takes the largest squared Frobenius defect among its declared return walks (forward and reverse cycles and immediate reversals). For an ordered walk product $H$ the defect is $\|H-I\|_F^2$. With column states, each new factor multiplies on the left. For a reverse observation the system uses the actual prediction in that direction. For the formal inverse of a given orthogonal transport it uses its transpose. Treating these two operations as interchangeable would mask reversal errors.
+
+On a closed walk a change of base frame conjugates the transport. The distance to the identity is unchanged under orthogonal conjugation. A walk is eligible only if its endpoints denote the same semantic state and its declared relation requires identity transport. For example, the quaternion commutator of $i$ and $j$ acts as $-1$. In a task where the endpoint represents the result of an ordered word, that endpoint may be correct. Declaring every return to the same printed symbol a contradiction would introduce false positives by design.
+
+\section{Detection and repair on frozen predictors}
+The benchmark generates latent values at graph vertices and noisy two-hop observations for each directed query. A separately sampled intermediate witness makes it possible for two routes to yield genuinely different model outputs. The scalar target is a difference. The frame target belongs to a finite noncommuting subgroup of $\mathrm{SO}(3)$. The graph is a triangle and a square sharing a vertex. For each task and seed, a classifier trains on \mTrainGraphs{} graphs. Its two ReLU hidden layers have width \mWidth{}. AdamW minimizes cross-entropy for \mEpochs{} epochs with batch size \mBatch{} and learning rate \mRate{}. The evaluation freezes it and constructs the audit graph from its hard predictions. Its predictive entropy supplies a baseline from the same logits. Thus zero-oracle refers to scoring without access to the target. Supervised training and labeled evaluation remain essential to this experiment.
+
+An error is a hard class prediction different from its target. The main pool combines in-distribution observations, increased observation noise, and adversarial token substitution. Each task contributes \mQueries{} held-out directed queries across \mSeeds{} training seeds. Queries share graphs, and scores in the same graph share predictions. We report descriptive pooled rankings. Treating every directed query as an independent replicate would overstate statistical precision. The coherent-false control is evaluated separately. It preserves the observed input law while changing the hidden reference assignment consistently.
+
+\begin{table}[htbp]
+\centering
+\caption{Ranking errors among held-out directed predictions. AP is average precision. Pooled error prevalence is \mScalarPrev{} for scalar and \mFramePrev{} for frame queries. The final column isolates the increased-noise frame regime. The loop score and edge score reuse different numbers of network queries.}\label{tab:audit}
+\begin{tabular}{llccc}
+\toprule
+Task & Score & Pooled AUROC & Pooled AP & Shifted AUROC\\
+\midrule
+Scalar & Full residual & \mFull & \mScalarAP & ---\\
+Scalar & Reversal alone & \mRev & \mRevAP & ---\\
+Scalar & Entropy & \mEntropy & \mEntropyAP & ---\\
+Frame & Edge energy & \mFrame & \mFrameAP & \mOodFrame\\
+Frame & Declared loops & \mLoop & \mLoopAP & \mOodLoop\\
+Frame & Entropy & \mFrameEntropy & \mFrameEntropyAP & \mOodEntropy\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Scalar reversal disagreement alone reaches \mRev{} AUROC, which accounts for much of the separation. In the frame experiment the edge-energy improvement in pooled AUROC is larger than its improvement in AP. Loop scoring even trails entropy in pooled AP. Under increased noise, entropy leads both geometric scores in AUROC. Across seeds, shifted frame edge-energy AUROC ranges from \mShiftLow{} to \mShiftHigh{}. Different pooling, operating points, and access to extra predictions therefore matter to the practical ranking. The frame results do not establish an advantage specific to quaternion coefficients. They test ordered composition on relations stored as real matrices. Unit quaternions can act on imaginary quaternions by conjugation, $v\mapsto qv\bar q$, which realizes spatial rotations and identifies opposite signs. This explains how the frame representation relates to the bimodule. The scalar score uses the additive cochain complex directly.
+
+\paragraph{Detection is different from correction.}
+Projecting scalar predictions reduces mean squared error from \mMseBefore{} to \mMseAfter{} over the main regimes. Yet the fraction correct after rounding falls from \mAccBefore{} to \mAccAfter{}. The least-squares optimum can distribute one large discrepancy across several initially correct edges. This is a concrete decision-theoretic cost to automatic repair. For frames, a heat step diffuses the estimated node states using the predicted edge maps. Its Euclidean output can leave the rotation group, and projection back to proper rotations introduces another transformation. A score that prioritizes review places a weaker requirement on this geometry than a policy that silently replaces an answer.
+
+\subsection{A live model with pervasive errors}
+In Probe $985$, on an NVIDIA A$100$, \modelName{} answered independent directed questions asking for signed differences between historical years, calendar dates or arithmetic values. Greedy decoding chose among $25$ answer tokens. Confidence $p$ and entropy use the full-vocabulary probabilities. The first pass missed \auditAllErrors{} of \auditAllEdges{} edges in \auditAllGraphs{} four-node components. Even among answers with $p\geq85\%$, \auditHighErrors{} of \auditHighEdges{} were wrong across \auditHighGraphs{} components. This is a structured codebook task with a supplied graph.
+
+\begin{table}[htbp]\centering\small
+\caption{Live-model error ranking (AUROC) and forced replacement on the same questions. High confidence uses the selected token's probability. Each routing policy replaces three individual answers per component with fresh answers to a reworded prompt. The gain is accuracy minus single-pass accuracy in percentage points.}\label{tab:live}
+\begin{tabular}[t]{lrr}\toprule
+Score & All & High conf.\\\midrule
+\liveRows\bottomrule\end{tabular}\hfill
+\begin{tabular}[t]{lrrr}\toprule
+Policy & Calls & Acc. (\%) & Gain (pp)\\\midrule
+\routeRows\bottomrule\end{tabular}
+\end{table}
+
+Token entropy and $1-p$ outranked every geometric score in both panels. For Hodge minus entropy, the paired $95\%$ component-bootstrap interval was $[\deltaLow,\deltaHigh]$ on all edges. Only seven high-confidence answers were correct, limiting precision in that panel. The signed differences commute. The square-class and cubic scores lift scalar loop periods into specified charts. An error on one edge can be localized by comparison with several correct paths. With pervasive errors those witnesses can themselves be wrong, and a correct edge can disagree with its neighbors. This explains why sparse, isolated defects are a plausible operating regime for localization. The experiment supplies neither a prevalence threshold nor a diagnosis of which errors were globally coherent. Combined routing recovered no net answers. Random replacement lost two. In the limiting Type-B case all paths agree on a wrong potential. Section~\ref{sec:limits} gives the exact number of independent linear observations needed to expose every such direction.
+
+\section{Beyond pairwise consistency}
+A relation can involve several modes jointly even when every pair is compatible in cohomology. To test this failure, attach a disk along the nested commutator $[[a,b],c]$. The resulting finite complex supports closed cochains with vanishing pair cup classes. Choose cocycles $\alpha,\beta,\gamma$ and primitives $du=\alpha\smile\beta$, $dv=\beta\smile\gamma$. The cochain
+\[
+                  \alpha\smile v+u\smile\gamma
+\]
+is closed. The product rule makes its two contributions to the differential cancel. Its period can reveal an obstruction after the pair products have been absorbed by the primitives. A nonzero period is meaningful only after accounting for ambiguity from the choices of primitives. Changing the primitives adds a class in $[\alpha]\smile H^1+H^1\smile[\gamma]$. On this complex the degree-one basis has vanishing pair products in cohomology, so this ambiguity is zero. The exact oriented triple period is $\mPeriod$, unchanged after adding the tested integer vertex gradients.
+
+A related detector works in harmonic coordinates. It takes a quadratic interaction, solves for its removable component with a Hodge propagator, then feeds the correction back into a projected cubic term. Placing the three modes on upper-triangular matrix units $E_{12},E_{23},E_{34}$ isolates a chain of products that needs every input. In the rational calculation the linear and projected quadratic signals vanish. The resulting cubic norm is \mCubic{} and deleting any mode removes the signal. The raw symmetrized bracket changes under a representative shift. Harmonic reprojection fixes the chart in which the comparison was made. The associative Massey period and this chart-specific detector have different invariance guarantees.
+
+\paragraph{Repair tests a different question.}
+On the harmonic sector of a periodic four-torus, suppose the decoder expects imaginary quaternion rows $a_i$ to share an axis. Their commutators vanish exactly when the rows are collinear, allowing zero rows. This adds a model constraint to the linear harmonic checks. Minimize the sum of squared commutator norms over the rows using Gauss--Newton, fixing the largest observed row. That constraint prevents a trivial reduction of energy by shrinking the whole state to zero. It does not certify the pivot's direction or amplitude. A wrong collinear array is a valid minimizer.
+
+Across Gaussian corruptions, \mSuccess{} of \mTrials{} trials reached energy below $\mThreshold$. Linear diffusion preserved the injected harmonic error. At the highest tested noise scale, the repaired axis still had median angular error $\mAxisHigh^\circ$ from the clean axis. Figure~\ref{fig:audit} reports that semantic cost alongside the detection experiment. The nonlinear repair changes the logical payload and must count as an explicit write. The cubic deletion experiment uses upper-triangular coefficients, whereas the repair experiment uses imaginary quaternions. Neither is an end-to-end test of a quaternion language model.
+
+\fig{fig3_holonomy_auroc_and_borromean_repair}{Left, the full scalar residual and frame edge energy are compared with entropy on identical predictions. The dotted line marks chance ranking. Middle, every pair period vanishes on the nested-commutator complex while the oriented triple period survives. Right, the commuting-axis solver reaches its residual target across all noise levels, yet the decoded direction increasingly departs from the clean axis. The bars summarize trials on a separate torus fixture. \label{fig:audit}}
+
+\section{Limits of internal checks}\label{sec:limits}
+\paragraph{Capacity gives a ceiling on worst-edge correction.}
+The inequality in Theorem~\ref{thm:floor} points upward for retained error. At least one edge leaves a squared fraction $r/E$ or larger after ideal projection. The ceiling applies to the removable fraction. The corresponding retained amplitude is the square root. This limitation assumes a linear harmonic encoding and an orthogonal decoder in the stated metric. Changing the code, introducing external redundancy, or making a discrete nearest-codeword decision changes the problem. A gap or a faster solver can reduce latency without overcoming the floor.
+
+\paragraph{Norm and feasibility can survive a silent write.}
+Constraint loops can induce a nonidentity unitary inside a returned kernel. An endpoint-only auditor observing the check residual and the norm receives the same evidence after such a loop as after an intended instruction of the same norm. Register identity requires an agreed chart map or an external reference. Even for a fixed geometry, a protected wrong payload passes every linear check. Authorized overwrite, inverse-word tests, and a reference for geometry edits address distinct failure modes.
+
+\paragraph{Agreement leaves coherent falsehood invisible.}
+For any two hidden worlds compatible with the same observations, a score computed solely from those observations takes the same value in both. A change of reference can switch which predictions are wrong. This identifiability argument does not fix a numerical AUROC for every coherent error distribution. The measured \mBlind{} scalar AUROC is a finite stress-test result. It makes concrete why a low residual is insufficient evidence for a fact. The model's answers can all support one another while the hidden world has changed. A trusted observation or verified premise must break the ambiguity.
+
+\paragraph{How many grounded observations suffice?}
+Call a coherent error invisible to the internal operator $H$ a Type-B error. Suppose its blind subspace has dimension $r_{\rm blind}$ over a field $F$. In a basis for that space, $k$ additional scalar linear observations form a matrix $M\in F^{k\times r_{\rm blind}}$. If $k<r_{\rm blind}$, rank--nullity gives a nonzero $x$ with $Mx=0$. Its image in the blind space passes both sets of checks. The count is sharp because measuring each coordinate distinguishes every blind vector, whereas redundant rows can still miss one. Probe $989$ certifies the null vector over an arbitrary field, its transfer through a blind coordinate chart, and sufficiency of full echelon pivots. These hypotheses concern noiseless linear queries. The theorem explains an ambiguity that more internal consistency checks can leave intact. It predicts no AUROC for language-model outputs.
+
+\paragraph{The associator bounds the algebraic generalization.}
+The discrepancy $(qx)p-q(xp)$ is exactly the failure of the single-incidence identity in Theorem~\ref{thm:rows}. It vanishes for all quaternions. An explicit integral octonionic cycle instead passes a left check before a right gate and fails it afterward. On matched genus-two fixtures, $\|(I-P)R_j P\|_2$ is \mOct{} for octonions and $\mQuat$ for quaternions. These are amplitudes for the same gate relative to each space's own harmonic projector. Associativity predicts zero in exact quaternion arithmetic. Some octonion gates also pass, so a single successful pair gives insufficient evidence of universal compatibility.
+
+\paragraph{External validity.}
+The digit tests use one image dataset and the live audit uses one checkpoint on constrained questions. Neither experiment measures the joint effect of memory and auditing in a deployed learner. The audit graph and its relations are given. Extracting trustworthy entities, inverses, and path equivalences from free text would introduce additional errors. A false loop declaration can make a correct answer look contradictory, while an omitted relation can hide an error. The formal results remain valid for the supplied operators regardless of whether those operators encode the intended semantics.
+
+\section{Relation to prior work}
+Catastrophic forgetting in sequential learning concerns the deterioration of previous tasks as shared weights change~\cite{forgetting}. Our setting isolates an inference-time mechanism that can be tested without any parameter update. The separation matters for assessing retention. A model may preserve the bytes of a register while changing its encoder or learning a different readout. Conversely, an error in one physical edge can leave the decoded value largely intact. Measuring only the physical residual conflates these possibilities.
+
+Commutants have a long history in the study of noiseless subsystems~\cite{commutant}, and closed parameter loops implementing logical operations are established in holonomic computation~\cite{holonomic}. Here the state is a real edge field with a specified Euclidean norm and a classical readout. The use of commuting actions gives a local implementation of this algebraic principle. The trace identity is the usual projector leverage identity. Quaternion symmetry makes the leverage within an edge independent of perturbation direction. The chart-return experiment tests whether the logical value survives a closed change of geometry. Universal correction of local noise would require stronger encoding assumptions.
+
+Group synchronization estimates absolute frames from noisy relative measurements up to a common gauge~\cite{singer}. Our frozen-anchor update is a conditional alignment step within that setting. The sidecar experiment tests what survives when the new frame is written and the reader gains another key.
+
+HodgeRank estimates vertex potentials from inconsistent pairwise comparisons~\cite{jiang}. Sheaf networks use local restriction maps and connection Laplacians to propagate information~\cite{sheaf}. Our scalar and frame experiments use these structures to inspect disagreements between independent predictions. HodgeRank already supplies the projection and its optimality criterion. The additional experimental question is whether a residual ranks errors of a frozen predictor better than its own uncertainty. The answer depends on the corruption regime and the access budget. Sample-based self-consistency methods have also been evaluated on factual errors in generated text~\cite{selfcheck}. Here the relation graph makes the comparison and the coherent-false control explicit, while unconstrained text generation remains open.
+
+\paragraph{What the formal checks establish.}
+Lean \mLeanVersion{} checks Hamilton associativity entrywise, its extension to finite check rows, the positive-weight zero criterion, the projection identity, and integral witnesses for failed octonionic compatibility and ordered loop words. For leverage it checks the final maximum-versus-sum inequality. The quaternion block and trace argument appears in Theorem~\ref{thm:floor}. The cubic certificate proves a formula in a truncated integral algebra. A separate exact rational computation on the finite complex establishes its period. CPU training runs supply the predicted edges and error labels used in Table~\ref{tab:audit}. None of the proofs assumes those empirical rankings.
+
+\section{Conclusion}
+The same consistency check can protect a value or conceal an error. Fixed-check cleanup preserves the harmonic register, but a new key can change a read and a closed change of geometry can rotate the register. For predicted relations, projection removes disagreement with a global explanation while preserving errors that already fit it. A memory therefore needs a declared readout, and an auditor needs an independent reference to distinguish mutually consistent accounts.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
